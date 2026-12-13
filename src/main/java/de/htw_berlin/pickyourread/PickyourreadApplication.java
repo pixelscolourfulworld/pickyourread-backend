@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class PickyourreadApplication {
 
 	public static void main(String[] args) {
-
+		
 		System.out.println(System.getenv("db_url"));
 		System.out.println(System.getenv("db_user"));
 		System.out.println(System.getenv("db_password"));
