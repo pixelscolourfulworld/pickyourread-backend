@@ -1,10 +1,11 @@
 package de.htw_berlin.pickyourread.entities;
 
 public class User {
-    private String uid;
+    
+    protected  Long uid;
     private String username;
     
-    public String getUid() {
+    public Long getUid() {
         return uid;
     }
     public String getUsername() {

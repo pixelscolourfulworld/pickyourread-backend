@@ -7,7 +7,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-public class CustBook extends Book implements UserEntity {
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
+// public class CustBook extends Book implements UserEntity {
+public class CustBook extends Book {
 
     //======================
     //    Constructors
@@ -27,45 +34,49 @@ public class CustBook extends Book implements UserEntity {
     //======================
     //      Attributes
     //======================
-
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    protected  Long id;
+    
     private Date dateCreated;
     private Date lastModified;
-    private User user;
+    // private User user;
     
     //======================
     //      Getters
     //======================
 
-    @Override
-    public Date getDateInit() {
-        return this.dateCreated;
-    }
+    // @Override
+    // public Date getDateInit() {
+    //     return this.dateCreated;
+    // }
 
-    @Override
-    public Date getDateMod() {
-        return lastModified;
-    }
+    // @Override
+    // public Date getDateMod() {
+    //     return lastModified;
+    // }
 
-    @Override
-    public User getUser() {
-        return this.user;
-    }
+    // @Override
+    // public User getUser() {
+    //     return this.user;
+    // }
 
     //======================
     //      Setters
     //======================
 
-    @Override
-    public void updateDateMod() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateDateMod'");
-    }
+    // @Override
+    // public void updateDateMod() {
+    //     // TODO Auto-generated method stub
+    //     throw new UnsupportedOperationException("Unimplemented method 'updateDateMod'");
+    // }
 
-    @Override
-    public void setUser() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setUser'");
-    }
+    // @Override
+    // public void setUser() {
+    //     // TODO Auto-generated method stub
+    //     throw new UnsupportedOperationException("Unimplemented method 'setUser'");
+    // }
 
     @Override
     public void setCover(String cover) {

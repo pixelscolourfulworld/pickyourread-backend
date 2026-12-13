@@ -1,4 +1,4 @@
-package de.htw_berlin.pickyourread;
+package de.htw_berlin.pickyourread.entity;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

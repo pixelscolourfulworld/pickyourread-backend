@@ -6,8 +6,13 @@ import java.util.Map;
 
 import de.htw_berlin.pickyourread.api.openlib.ApiWork;
 import de.htw_berlin.pickyourread.enums.Format;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import tools.jackson.databind.ObjectMapper;
 
+@Entity
 public class ApiBook extends Book {
 
     public ApiBook(Map<String,Object> bookData) {
@@ -41,6 +46,10 @@ public class ApiBook extends Book {
     //      Attributes
     //======================
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    protected  Long id;
+    
     private String apiKey;
     private String apiWorkID;
     private LocalDate lastAPIRefresh;
