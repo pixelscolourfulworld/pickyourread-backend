@@ -30,6 +30,13 @@ public class CustBook extends Book {
         super(title, author);
     }
 
+    public CustBook(String title, Map<String,String> authors) {
+        super();
+
+        this.title = title;
+        this.author = authors;
+    }
+
 
     //======================
     //      Attributes
