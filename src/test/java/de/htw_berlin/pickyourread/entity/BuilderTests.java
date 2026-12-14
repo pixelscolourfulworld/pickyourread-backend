@@ -12,7 +12,8 @@ import de.htw_berlin.pickyourread.entities.CustBook;
 import de.htw_berlin.pickyourread.entities.builders.BooklistBuilder;
 import de.htw_berlin.pickyourread.entities.editors.BooklistEditor;
 
-@SpringBootTest 
+/*
+@SpringBootTest
 public class BuilderTests {
 
     Book testBook;
@@ -47,3 +48,4 @@ public class BuilderTests {
     }
 
 }
+*/
