@@ -194,7 +194,7 @@ class OpenlibResponseTests {
         @Test
         void handleWorkResponse() {
 
-                File testFile = new File("src/test/res/togworkssearch.json");
+                File testFile = new File("src/test/resources/static/togworkssearch.json");
 
                 Map<String, Object> testMap = new ObjectMapper().readValue(testFile, new TypeReference<Map<String,Object>>(){});
 
@@ -220,7 +220,7 @@ class OpenlibResponseTests {
         @Test
         void handleBookResponse() {
 
-                File testFile = new File("src/test/res/togeditions.json");
+                File testFile = new File("src/test/resources/static/togeditions.json");
 
                 Map<String, Object> testMap = new ObjectMapper().readValue(testFile, new TypeReference<Map<String,Object>>(){});
 
