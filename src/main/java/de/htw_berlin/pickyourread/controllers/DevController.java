@@ -15,8 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import de.htw_berlin.pickyourread.api.ApiHandler;
 import de.htw_berlin.pickyourread.api.openlib.ApiWork;
 import de.htw_berlin.pickyourread.entities.ApiBook;
-import de.htw_berlin.pickyourread.entities.Book;
 import de.htw_berlin.pickyourread.entities.CustBook;
+import de.htw_berlin.pickyourread.entities.abstracts.Book;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 

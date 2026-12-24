@@ -1,19 +1,16 @@
 package de.htw_berlin.pickyourread.api.openlib;
 
-import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import de.htw_berlin.pickyourread.api.ApiHandler;
 import de.htw_berlin.pickyourread.entities.ApiBook;
+import de.htw_berlin.pickyourread.util.MapUtil;
 
 public class ApiWork {
 
-    public ApiWork(String apiKey, String title, String description, List<String> authorKey, List<String> authorName, String coverEditionKey,
-            int releaseYear, List<String> seriesKey, List<String> seriesName, List<String> seriesPos) {
+    public ApiWork(String apiKey, String title, String description, List<String> authors, String coverEditionKey,
+            int releaseYear, List<String> seriesName, List<String> seriesPos) {
                 this.apiKey = apiKey;
                 this.title = title;
                 this.description = description;
@@ -22,23 +19,21 @@ public class ApiWork {
                 } else setCover(coverEditionKey);
                 this.releaseYear = releaseYear;
 
-                Map<String,String> author = zipToMap(authorKey, authorName);
+                this.author = authors;
 
-                this.author = author;
-
-                Map<String,Map<String,String>> series;
+                Map<String,String> series;
                 
-                if(seriesKey == null || seriesName == null || seriesPos == null) {
+                if(seriesName == null || seriesPos == null) {
                     series = null;
                 } else {
-                    series = zipToPropMap(seriesKey, "seriesName", seriesName,"seriesPos", seriesPos);
+                    series = MapUtil.zipToMap(seriesName, seriesPos);
                 }
 
                 this.series = series;
             }
 
-    public ApiWork(String apiKey, String title, String description, Map<String, String> author, String coverEditionKey,
-            int releaseYear, Map<String,Map<String,String>> series) {
+    public ApiWork(String apiKey, String title, String description, List<String> author, String coverEditionKey,
+            int releaseYear, Map<String,String> series) {
                 this.apiKey = apiKey;
                 this.title = title;
                 this.description = description;
@@ -57,13 +52,13 @@ public class ApiWork {
     private String apiKey;
     private String title;
     private String description;
-    private Map<String,String> author;
-    private Map<String,String> cover;
-    private int releaseYear;
+    private List<String> author;
+    private String cover;
+    private Integer releaseYear;
 
     /**This Map should be filled With the seriesKey as Key and a map with 'seriesName' and 'seriesPos'
      */
-    private Map<String,Map<String,String>> series;
+    private Map<String,String> series;
     
     private List<ApiBook> editions;
 
@@ -74,13 +69,13 @@ public class ApiWork {
     public String getTitle() {
         return title;
     }
-    public Map<String,String> getAuthor() {
+    public List<String> getAuthor() {
         return author;
     }
     public String getApiKey() {
         return apiKey;
     }
-    public Map<String,String> getCover() {
+    public String getCover() {
         return cover;
     }
     public int getReleaseYear() {
@@ -89,7 +84,7 @@ public class ApiWork {
     public List<ApiBook> getEditions() {
         return editions;
     }
-    public Map<String,Map<String,String>> getSeries() {
+    public Map<String,String> getSeries() {
         return series;
     }
     public String getDesc() {
@@ -100,13 +95,9 @@ public class ApiWork {
     //======================
 
     private void setCover(String cover) {
-        Map<String,String> coverSizes = Map.of(
-            "s","https://covers.openlibrary.org/b/id/"+cover+"-S.jpg",
-            "m","https://covers.openlibrary.org/b/id/"+cover+"-M.jpg",
-            "l","https://covers.openlibrary.org/b/id/"+cover+"-L.jpg"
-        );
+        String coverL = "https://covers.openlibrary.org/b/id/"+cover+"-L.jpg";
 
-        this.cover = coverSizes;
+        this.cover = coverL;
     }
 
     public ApiBookResponse fetchEditions(ApiHandler api) {
@@ -155,29 +146,6 @@ public class ApiWork {
             && this.getTitle().equals(w1.getTitle())
             && coverSame
             && seriesSame;
-    }
-
-    private static <K, V> Map<K, V> zipToMap(List<K> keys, List<V> values) {
-        try {
-            return IntStream.range(0, keys.size()).boxed().collect(Collectors.toMap(keys::get, values::get));
-        } catch (NullPointerException e) {
-            e.printStackTrace();
-            return null;
-        }
-    }
-
-    private static <K, V> Map<K, Map<String, V>> zipToPropMap(List<K> keys, String prop1, List<V> values1, String prop2, List<V> values2) {
-        List<Map<String, V>> props = new ArrayList<Map<String, V>>(0);
-        
-        Iterator<V> it1 = values1.iterator();
-        Iterator<V> it2 = values2.iterator();
-
-        while( it1.hasNext() && it2.hasNext()) {
-            props.add(Map.of(prop1, it1.next(), prop2, it2.next()));
-        }
-        
-
-        return zipToMap(keys, props);
     }
     
 }

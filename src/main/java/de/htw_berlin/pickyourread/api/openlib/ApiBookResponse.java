@@ -1,6 +1,5 @@
 package de.htw_berlin.pickyourread.api.openlib;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -8,7 +7,9 @@ import java.util.Set;
 
 import org.springframework.http.ResponseEntity;
 
-import de.htw_berlin.pickyourread.entities.ApiBook;
+import de.htw_berlin.pickyourread.entities.abstracts.Book;
+import de.htw_berlin.pickyourread.entities.builders.BookBuilder;
+import de.htw_berlin.pickyourread.entities.builders.BookBuilder.BookType;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.exc.MismatchedInputException;
@@ -76,46 +77,42 @@ public class ApiBookResponse {
         }
     }
 
-    public ApiBook makeBook(int index) {
+    public Book makeBook(int index) {
 
         TypeReference<List<String>> listStringRef = new TypeReference<List<String>>(){};
         TypeReference<String> stringRef = new TypeReference<String>() {};
         TypeReference<Integer> intRef = new TypeReference<Integer>() {};
 
-        String key = get(index, "key", stringRef).replace("/books/","");
-        String title = get(index, "title", stringRef);
+        BookBuilder builder = new BookBuilder();
 
+        builder.setType(BookType.API);
+
+        builder.populateFromApiWork(work);
+
+        builder.setApiKey(get(index, "key", stringRef).replace("/books/",""));
+        builder.setTitle(get(index, "title", stringRef));
+        
         List<String> isbn10List = get(index, "isbn_10", listStringRef);
         List<String> isbn13List = get(index, "isbn_13", listStringRef);
         List<String> publisherList = get (index, "publishers", listStringRef);
         List<String> coverList = get(index, "covers", listStringRef);
 
-        String isbn10 = isbn10List != null ? isbn10List.get(0) : null;
-        String isbn13 = isbn13List != null ? isbn13List.get(0) : null;
-        String publisher = publisherList != null ? publisherList.get(0) : null;
-        String cover = coverList != null ? coverList.get(0) : null;
+        builder.setIsbn(isbn10List != null ? isbn10List.get(0) : null, isbn13List != null ? isbn13List.get(0) : null);
+        builder.setPublisher(publisherList != null ? publisherList.get(0) : null);
+        builder.setCover(coverList != null ? coverList.get(0) : null);
+        builder.setReleaseDate(get(index, "publish_date", stringRef));
 
-        String releaseDateString = get(index, "publish_date", stringRef);
-        LocalDate releaseDate;
-        try {
-            releaseDateString = releaseDateString.length() == 4 ? releaseDateString+"-12-31" : releaseDateString;
-            releaseDateString = releaseDateString.length() != 10 && releaseDateString.length() != 8 ? null : releaseDateString;
-            releaseDate = releaseDateString == null ? null : LocalDate.parse(releaseDateString);
-        } catch (Exception e) {
-            releaseDate = null;
-            e.printStackTrace();
-        }
-        Integer pages = get(index, "number_of_pages", intRef);
-        pages = pages == null ? 0 : pages;
+        builder.setLength(get(index, "number_of_pages", intRef));
 
         Map<String,String> descMap = get(index, "description", new TypeReference<Map<String,String>>() {});
-        String desc = descMap != null ? descMap.get("value") : null;
+        
+        builder.setDesc(descMap != null ? descMap.get("value") : null);
 
-        return new ApiBook(work, key, title, isbn10, isbn13, publisher, cover, null, null, releaseDate, null, pages, desc);
+        return builder.build();
     }
 
-    public List<ApiBook> makeApiBooks() {
-        List<ApiBook> result = new ArrayList<ApiBook>();
+    public List<Book> makeApiBooks() {
+        List<Book> result = new ArrayList<Book>();
 
         int i = 0;
         while( i < entries.size() ) {

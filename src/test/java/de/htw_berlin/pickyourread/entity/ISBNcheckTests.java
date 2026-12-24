@@ -5,18 +5,19 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import de.htw_berlin.pickyourread.entities.Book;
 import de.htw_berlin.pickyourread.entities.CustBook;
+import de.htw_berlin.pickyourread.entities.abstracts.Book;
 
-@SpringBootTest 
+@SpringBootTest
 class ISBNcheckTests {
+
     @Test
 	void testISBN10validDash() {
 		Book testBook = new CustBook("Hunger Games");
 		
 		String expected = "0-439-02348-3";
 
-		testBook.setIsbn(expected, null);
+		testBook.setIsbn(expected);
 
 		expected = expected.replaceAll("-", "");
 
@@ -29,7 +30,7 @@ class ISBNcheckTests {
 		
 		String expected = "978-0-439-02348-1";
 
-		testBook.setIsbn(null, expected);
+		testBook.setIsbn(expected);
 
 		expected = expected.replaceAll("-", "");
 
@@ -42,7 +43,7 @@ class ISBNcheckTests {
 		
 		String expected = "0439023483";
 
-		testBook.setIsbn(expected, null);
+		testBook.setIsbn(expected);
 
 		expected = expected.replaceAll("-", "");
 
@@ -55,7 +56,7 @@ class ISBNcheckTests {
 		
 		String expected = "9780439023481";
 
-		testBook.setIsbn(null, expected);
+		testBook.setIsbn(expected);
 
 		expected = expected.replaceAll("-", "");
 
@@ -68,7 +69,7 @@ class ISBNcheckTests {
 		
 		String expected = null;
 
-		testBook.setIsbn("0439623483", null);
+		testBook.setIsbn("0439623483");
 
 		assertEquals(expected, testBook.getIsbn10());
 	}
@@ -79,7 +80,7 @@ class ISBNcheckTests {
 		
 		String expected = null;
 
-		testBook.setIsbn(null, "9780439623481");
+		testBook.setIsbn("9780439623481");
 
 		assertEquals(expected, testBook.getIsbn13());
 	}

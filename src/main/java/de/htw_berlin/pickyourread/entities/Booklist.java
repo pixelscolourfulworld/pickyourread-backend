@@ -2,24 +2,54 @@ package de.htw_berlin.pickyourread.entities;
 
 import java.util.AbstractList;
 import java.util.Date;
+import java.util.List;
 
-// import jakarta.persistence.Entity;
-// import jakarta.persistence.GeneratedValue;
-// import jakarta.persistence.GenerationType;
-// import jakarta.persistence.Id;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 
-// @Entity
-// public class Booklist extends AbstractList<BooklistEntry> implements UserEntity{
-public class Booklist extends AbstractList<BooklistEntry> {
+import de.htw_berlin.pickyourread.entities.abstracts.Book;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
-    // @Id
-    // @GeneratedValue(strategy = GenerationType.IDENTITY)
+@Entity
+public class Booklist extends AbstractList<BooklistEntry> implements UserEntity{
+
+    public Booklist() {}
+
+    public Booklist(String title) {
+        this.title = title;
+    }
+
+    public Booklist(String title, Book... books) {
+        super();
+
+        this.title = title;
+
+        for (Book b:books) {
+            super.add(new BooklistEntry(b));
+        }
+    }
+
+    public Booklist(String title, BooklistEntry... entries) {
+        this.title = title;
+        
+        addAll(List.of(entries));
+    }
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @CreatedDate
     private Date dateCreated;
+
+    @LastModifiedDate
     private Date dateModified;
+    
     private String title;
 
-    public Booklist() {};
 
     @Override
     public BooklistEntry get(int index) {
@@ -49,6 +79,36 @@ public class Booklist extends AbstractList<BooklistEntry> {
     public BooklistEntry remove(int index) {
         // TODO Auto-generated method stub
         return super.remove(index);
+    }
+
+    @Override
+    public Date getDateInit() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getDateInit'");
+    }
+
+    @Override
+    public Date getDateMod() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getDateMod'");
+    }
+
+    @Override
+    public User getUser() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getUser'");
+    }
+
+    @Override
+    public void updateDateMod() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'updateDateMod'");
+    }
+
+    @Override
+    public void setUser() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setUser'");
     }
 
     // @Override

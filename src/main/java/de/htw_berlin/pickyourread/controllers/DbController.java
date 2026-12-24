@@ -2,19 +2,17 @@ package de.htw_berlin.pickyourread.controllers;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import de.htw_berlin.pickyourread.db.forms.BookForm;
 import de.htw_berlin.pickyourread.db.services.ApiBookService;
 import de.htw_berlin.pickyourread.db.services.CustBookService;
-import de.htw_berlin.pickyourread.entities.builders.CustBookBuilder;
-import de.htw_berlin.pickyourread.exceptions.CustomEntryException;
-
-import java.util.Map;
-import java.util.Map.Entry;
+import de.htw_berlin.pickyourread.entities.builders.BookBuilder;
+import de.htw_berlin.pickyourread.entities.builders.BookBuilder.BookType;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 
 /**
@@ -34,23 +32,22 @@ public class DbController {
     CustBookService cBookS;
 
     @Autowired
-    CustBookBuilder cBookB;
-
+    BookBuilder bookBuilder;
+    
     @CrossOrigin
-    @PostMapping("/new/book")
-    public void postNewBook(@RequestBody Map<String,String> entity) {
-        for (Entry<String,String> e:entity.entrySet()) {
-            System.out.println(e.getKey()+" "+e.getValue());
-        }
-        
-        cBookB.setTitle(entity.get("title"));
-        cBookB.setAuthors(entity.get("authors"));
+    @PostMapping(path = "/new/book", consumes = { MediaType.MULTIPART_FORM_DATA_VALUE })
+    public void postNewBook(BookForm form, BindingResult errors) {
+        System.out.println("Title = "+form.getTitle());
+        System.out.println("Authors = "+form.getAuthors());
+
+        bookBuilder.setType(BookType.CUSTOM);
+        bookBuilder.setTitle(form.getTitle());
+        bookBuilder.setAuthors(form.getAuthors());
 
         try {
-            cBookS.save(cBookB.build());
-        } catch (CustomEntryException e) {
-            // TODO Auto-generated catch block
+            cBookS.save(bookBuilder.build());
+        } catch (Exception e) {
             e.printStackTrace();
-        }        
+        }
     }
 }

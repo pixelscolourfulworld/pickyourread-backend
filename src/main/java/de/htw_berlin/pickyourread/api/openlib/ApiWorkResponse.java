@@ -92,16 +92,14 @@ public class ApiWorkResponse {
         String apiKey = get(index, "key", stringRef).replace("/works/","");
         String title = get(index ,"title", stringRef);
         String description = get(index, "description", stringRef);
-        List<String> authorKey = get(index,"author_key", listStringRef);
         List<String> authorName = get(index ,"author_name",listStringRef);
         String coverEditionKey = get(index ,"cover_edition_key",stringRef);
         Integer releaseYear = get(index,"first_publish_year",intRef);
         releaseYear = releaseYear == null ? 0 : releaseYear;
-        List<String> seriesKey = get(index,"series_key",listStringRef);
         List<String> seriesName = get(index,"series_name",listStringRef);
         List<String> seriesPos = get(index,"series_position",listStringRef);
 
-        return new ApiWork(apiKey, title, description, authorKey, authorName, coverEditionKey, releaseYear, seriesKey, seriesName,
+        return new ApiWork(apiKey, title, description, authorName, coverEditionKey, releaseYear, seriesName,
                 seriesPos);
     }
 

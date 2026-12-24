@@ -1,19 +1,19 @@
 package de.htw_berlin.pickyourread.entities;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+
+import de.htw_berlin.pickyourread.entities.abstracts.Book;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 
 @Entity
-// public class CustBook extends Book implements UserEntity {
 public class CustBook extends Book {
 
     //======================
@@ -30,11 +30,17 @@ public class CustBook extends Book {
         super(title, author);
     }
 
-    public CustBook(String title, Map<String,String> authors) {
+    public CustBook(String title,List<String> authors) {
         super();
 
         this.title = title;
         this.author = authors;
+    }
+
+    public CustBook(String title, List<String> author, String isbn10, String isbn13, String desc, String publisher,
+            Map<String, String> series, String cover, List<String> genre, List<String> tags,
+            LocalDate releaseDate, Format format, Integer length) {
+        super(title, author, isbn10, isbn13, desc, publisher, series, cover, genre, tags, releaseDate, format, length);
     }
 
 
@@ -42,12 +48,12 @@ public class CustBook extends Book {
     //      Attributes
     //======================
     
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    protected  Long id;
-    
+    @CreatedDate
     private Date dateCreated;
+
+    @LastModifiedDate
     private Date lastModified;
+    
     // private User user;
     
     //======================
@@ -87,7 +93,7 @@ public class CustBook extends Book {
 
     @Override
     public void setCover(String cover) {
-        this.cover = Map.of("Custom",cover);
+        this.cover = cover == null ? this.cover : cover;
     }
     
     protected void setAuthor(String authors) {
@@ -102,21 +108,13 @@ public class CustBook extends Book {
     }
 
     protected void setAuthor(String... authors) {
-        if(authors.length % 2 != 0) throw new IllegalArgumentException();
-
         List<String> authorList = List.of(authors);
         
-        List<Entry<String,String>> entryList = new ArrayList<Entry<String,String>>();
-
-        Iterator<String> a = authorList.iterator();
-
-        while(a.hasNext()) {
-            entryList.add(Map.entry(a.next(),a.next()));
+        for (String a:authors) {
+            if(a == null) throw new IllegalArgumentException("Null is not allowed in author list"); 
         }
 
-        Map<String,String> authorMap = Map.ofEntries();
-
-        this.author = authorMap;
+        this.author = authorList;
     }
 
 }

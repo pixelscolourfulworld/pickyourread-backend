@@ -18,6 +18,7 @@ import de.htw_berlin.pickyourread.api.openlib.ApiBookResponse;
 import de.htw_berlin.pickyourread.api.openlib.ApiWork;
 import de.htw_berlin.pickyourread.api.openlib.ApiWorkResponse;
 import de.htw_berlin.pickyourread.entities.ApiBook;
+import de.htw_berlin.pickyourread.entities.abstracts.Book;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
@@ -25,7 +26,7 @@ import tools.jackson.databind.ObjectMapper;
 class OpenlibResponseTests {
 
         List<ApiWork> testWorks;
-        List<ApiBook> testBooks;
+        List<Book> testBooks;
 
         @BeforeEach
         void setup() {
@@ -33,16 +34,15 @@ class OpenlibResponseTests {
                         new ApiWork("OL16607146W",
                                         "Throne of Glass",
                                         "Lethal. Loyal. Legendary.\r\n\r\nEnter the world of Throne of Glass with the first book in the #1 bestselling series by Sarah J. Maas.\r\n\r\nIn a land without magic, an assassin is summoned to the castle. She has no love for the vicious king who rules from his throne of glass, but she has not come to kill him. She has come to win her freedom. If she defeats twenty-three murderers, thieves, and warriors in a competition, she will be released from prison to serve as the King’s Champion.\r\n\r\nHer name is Celaena Sardothien.\r\n\r\nThe Crown Prince will provoke her. The Captain of the Guard will protect her. And a princess from a faraway country will befriend her. But something rotten dwells in the castle, and it’s there to kill. When her competitors start dying mysteriously, one by one, Celaena’s fight for freedom becomes a fight for survival—and a desperate quest to root out the evil before it destroys her world.",
-                                        Map.of("OL7115219A", "Sarah J. Maas"),
+                                        List.of("Sarah J. Maas"),
                                         "OL35606216M",
                                         2012,
-                                        Map.of("OL334582L",
-                                                Map.of("seriesName", "Throne of Glass", "seriesPos", "1"))),
+                                        Map.of("Throne of Glass", "1")),
 
                         new ApiWork("OL17546674W",
                                         "The Assassin’s Blade",
                                         "Celaena Sardothien owes her reputation to Arobynn Hamel. He gave her a home at the Assassins' Guild and taught her the skills she needed to survive.\r\n\r\nArobynn's enemies stretch far and wide - from Adarlan's rooftops and its filthy dens, to remote islands and hostile deserts. Celaena is duty-bound to hunt them down. But behind her assignments lies a dark truth that will seal her fate - and cut her heart in two forever...\r\n\r\nExplore the dark underworld of this kick-ass heroine and find out how the legend begins in the five page-turning prequel novellas to the Throne of Glass series.",
-                                        Map.of("OL7115219A", "Sarah J. Maas"),
+                                        List.of("Sarah J. Maas"),
                                         null,
                                         2014,
                                         null),
@@ -50,16 +50,15 @@ class OpenlibResponseTests {
                         new ApiWork("OL17718538W",
                                         "Queen of Shadows",
                                         "Everyone Celaena Sardothien loves has been taken from her. But she's at last returned to the empire-for vengeance, to rescue her once-glorious kingdom, and to confront the shadows of her past...\r\n\r\nShe has embraced her identity as Aelin Galathynius, Queen of Terrasen. But before she can reclaim her throne, she must fight.\r\n\r\nShe will fight for her cousin, a warrior prepared to die just to see her again. She will fight for her friend, a young man trapped in an unspeakable prison. And she will fight for her people, enslaved to a brutal king and awaiting their lost queen's triumphant return.\r\n\r\nCelaena's epic journey has captured the hearts and imaginations of millions across the globe. This fourth volume will hold readers rapt as Celaena's story builds to a passionate, agonizing crescendo that might just shatter her world.",
-                                        Map.of("OL7115219A", "Sarah J. Maas"),
+                                        List.of("Sarah J. Maas"),
                                         "OL26319924M",
                                         2015,
-                                        Map.of("OL334582L",
-                                                        Map.of("seriesName", "Throne of Glass", "seriesPos", "4"))),
+                                        Map.of("Throne of Glass", "4")),
 
                         new ApiWork("OL19914740W",
                                         "The Assassin's Blade / Throne of Glass / Crown of Midnight / Heir of Fire / Queen of Shadows / Empire of Storms / Tower of Dawn / Kingdom of Ash",
                                         "When magic has gone from the world and a vicious king rules from his throne of glass, an assassin is summoned to the castle. She is a prisoner, but if she can defeat twenty-three killers, thieves, and warriors in a competition, she will become the King's Champion and earn her freedom. But the evil she encounters in the castle goes deep, and as dark forces gather on the horizon-forces that threaten to destroy her entire world-the assassin must take her place in a fight greater than she could ever have imagined.",
-                                        Map.of("OL7115219A", "Sarah J. Maas"),
+                                        List.of("Sarah J. Maas"),
                                         "OL27099336M",
                                         2018,
                                         null),
@@ -67,31 +66,29 @@ class OpenlibResponseTests {
                         new ApiWork("OL17791167W",
                                         "Tower of Dawn",
                                         "Chaol Westfall has always defined himself by his unwavering loyalty, his strength, and his position as the captain of the Guard. But all of that has changed since the glass castle shattered, since his men were slaughtered, since the king of Adarlan spared him from a killing blow, but left his body broken.\r\n\r\nHis only shot at recovery lies with the legendary healers of the Torre Cesme in Antica - the stronghold of the southern continent's mighty empire. And with war looming over Dorian and Aelin back home, their survival might lie with Chaol and Nesryn convincing its rulers to ally with them.\r\n\r\nBut what they discover in Antica will change them both - and be more vital to saving Erilea than they could have imagined.",
-                                        Map.of("OL7115219A", "Sarah J. Maas"),
+                                        List.of("Sarah J. Maas"),
                                         "OL26832224M",
                                         2017,
-                                        Map.of("OL334582L",
-                                                        Map.of("seriesName", "Throne of Glass", "seriesPos", "6"))),
+                                        Map.of("Throne of Glass", "6")),
 
                         new ApiWork("OL19352982W",
                                         "Kingdom of Ash",
                                         "Years in the making, Sarah J. Maas’s #1 New York Times bestselling Throne of Glass series draws to an epic, unforgettable conclusion. Aelin Galathynius’s journey from slave to king’s assassin to the queen of a once-great kingdom reaches its heart-rending finale as war erupts across her world. . .\r\n\r\nAelin has risked everything to save her people―but at a tremendous cost. Locked within an iron coffin by the Queen of the Fae, Aelin must draw upon her fiery will as she endures months of torture. Aware that yielding to Maeve will doom those she loves keeps her from breaking, though her resolve begins to unravel with each passing day…\r\n\r\nWith Aelin captured, Aedion and Lysandra remain the last line of defense to protect Terrasen from utter destruction. Yet they soon realize that the many allies they’ve gathered to battle Erawan’s hordes might not be enough to save them. Scattered across the continent and racing against time, Chaol, Manon, and Dorian are forced to forge their own paths to meet their fates. Hanging in the balance is any hope of salvation―and a better world.\r\n\r\nAnd across the sea, his companions unwavering beside him, Rowan hunts to find his captured wife and queen―before she is lost to him forever.\r\n\r\nAs the threads of fate weave together at last, all must fight, if they are to have a chance at a future. Some bonds will grow even deeper, while others will be severed forever in the explosive final chapter of the Throne of Glass series.",
-                                        Map.of("OL7115219A", "Sarah J. Maas"),
+                                        List.of("Sarah J. Maas"),
                                         "OL26809543M",
                                         2018,
-                                        Map.of("OL334582L",
-                                                        Map.of("seriesName", "Throne of Glass", "seriesPos", "7"))),
+                                        Map.of("Throne of Glass", "7")),
 
                         new ApiWork("OL21126759W",
                                         "Throne of Glass Coloring Book",
                                         "For the first time, fans of Sarah J. Maas's sweeping New York Times bestselling Throne of Glass saga can experience the vivid imagery of her expansive world. Celaena battling the ridderak in the catacombs, Chaol in the gardens of the glass castle, Manon riding her wyvern through the Crossing, and many other favorite moments, characters, and objects come to life as readers explore the vibrantly detailed realm of Throne of Glass. Stunning original black-and-white drawings will bring fans deeper into the series than ever before-making this a must-have companion to Sarah J. Maas's beloved books.",
-                                        Map.of("OL7115219A", "Sarah J. Maas",
-                                                        "OL4429603A", "Yvonne Gilbert",
-                                                        "OL1755865A", "John Howe",
-                                                        "OL5498075A", "Craig Phillips",
-                                                        "OL2864593A", "Jon Proctor",
-                                                        "OL9635965A", "Terauchi Joji",
-                                                        "OL10584622A", "Ananias Creon"),
+                                        List.of("Sarah J. Maas",
+                                                "Yvonne Gilbert",
+                                                "John Howe",
+                                                "Craig Phillips",
+                                                "Jon Proctor",
+                                                "Terauchi Joji",
+                                                "Ananias Creon"),
                                         "OL39385828M",
                                         2016,
                                         null),
@@ -99,16 +96,15 @@ class OpenlibResponseTests {
                         new ApiWork("OL17625829W",
                                         "Empire of Storms",
                                         "The long path to the throne has only just begun for Aelin Galathynius. Loyalties have been broken and bought, friends have been lost and gained, and those who possess magic find themselves at odds with those who don't.\r\n\r\nWith her heart sworn to the warrior-prince by her side, and her fealty pledged to the people she is determined to save, Aelin will delve into the depths of her power to protect those she loves. But as monsters emerge from the horrors of the past, and dark forces become poised to claim her world, the only chance for salvation will lie in a desperate quest that may mark the end of everything Aelin holds dear.\r\n\r\nIn this breathtaking fifth installment of the New York Times bestselling Throne of Glass series, Aelin will have to choose what -- and who -- to sacrifice if she's to keep the world of Erilea from breaking apart.",
-                                        Map.of("OL7115219A", "Sarah J. Maas"),
+                                        List.of("Sarah J. Maas"),
                                         "OL43631860M",
                                         2016,
-                                        Map.of("OL334582L",
-                                                        Map.of("seriesName", "Throne of Glass", "seriesPos", "5"))),
+                                        Map.of("Throne of Glass", "5")),
 
                         new ApiWork("OL27308145W",
                                         "Throne of Glass / Crown of Midnight / Heir of Fire / Empire of Storms / Queen of Shadows",
                                         "Throne Of Glass Series Collection 5 Books Set By Sarah J. Maas Titles in the Set Throne of Glass, Crown of Midnight, Heir of Fire, Empire of Storms, Queen of Shadows",
-                                        Map.of("OL7115219A", "Sarah J. Maas"),
+                                        List.of("Sarah J. Maas"),
                                         "OL37073549M",
                                         2019,
                                         null),
@@ -116,7 +112,7 @@ class OpenlibResponseTests {
                         new ApiWork("OL21149879W",
                                         "World of Throne of Glass",
                                         null,
-                                        Map.of("OL7115219A", "Sarah J. Maas", "OL7535140A", "Lynette Noni"),
+                                        List.of("Sarah J. Maas", "Lynette Noni"),
                                         "OL28631809M",
                                         2018,
                                         null));
@@ -234,14 +230,14 @@ class OpenlibResponseTests {
 
                 System.out.println(testResponse.getEntries());
 
-                List<ApiBook> actual = testResponse.makeApiBooks();
+                List<Book> actual = testResponse.makeApiBooks();
 
-                Iterator<ApiBook> expIterator = testBooks.iterator();
-                Iterator<ApiBook> actIterator = actual.iterator();
+                Iterator<Book> expIterator = testBooks.iterator();
+                Iterator<Book> actIterator = actual.iterator();
 
                 while(expIterator.hasNext() && actIterator.hasNext()) {
-                        ApiBook exp = expIterator.next();
-                        ApiBook act = actIterator.next();
+                        Book exp = expIterator.next();
+                        Book act = actIterator.next();
 
                         exp.print();
                         act.print();
